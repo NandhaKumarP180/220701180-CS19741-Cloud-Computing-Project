@@ -4,8 +4,11 @@ const endpoint = process.env.COSMOS_ENDPOINT;
 const key = process.env.COSMOS_KEY;
 const databaseId = process.env.COSMOS_DATABASE || 'classroom-booking';
 
+// Force mock mode for local development without cloud access
+const useMock = process.env.USE_MOCK === '1';
+
 // Check if Cosmos DB is configured
-const isCosmosConfigured = endpoint && key && 
+const isCosmosConfigured = !useMock && endpoint && key && 
   endpoint !== 'https://your-cosmos-account.documents.azure.com:443/' &&
   key !== 'your-cosmos-key-here';
 

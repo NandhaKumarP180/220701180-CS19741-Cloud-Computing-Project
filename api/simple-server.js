@@ -7,9 +7,10 @@ const { CosmosClient } = require('@azure/cosmos');
 
 const PORT = process.env.PORT || 7072;
 
-// Load environment variables from local.settings.json
+// Load environment variables from local.settings.json (unless overridden for local mock)
 const settingsPath = path.join(__dirname, 'local.settings.json');
-if (fs.existsSync(settingsPath)) {
+const SKIP_LOCAL_SETTINGS = process.env.SKIP_LOCAL_SETTINGS === '1' || process.env.USE_MOCK === '1';
+if (fs.existsSync(settingsPath) && !SKIP_LOCAL_SETTINGS) {
   const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
   Object.assign(process.env, settings.Values);
 }
